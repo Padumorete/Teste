@@ -3,7 +3,9 @@ title: "Pesquisa rápida"
 format:
   html:
     css: style.css
+    toc: false
 ---
+# Date 🍜❤️
 
 ![](festival.png)
 
