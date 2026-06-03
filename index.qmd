@@ -1,0 +1,95 @@
+---
+title: "Date 🍜❤️"
+format:
+  html:
+    css: style.css
+---
+
+![](festival.png)
+
+## Qual horário te busco?
+
+<button onclick="escolherHorario('11h')">11h</button>
+<button onclick="escolherHorario('11h30')">11h30</button>
+<button onclick="escolherHorario('12h')">12h</button>
+
+<p id="horario"></p>
+
+## Comida
+
+<label><input type="checkbox" value="Ramen fumegando" class="comida"> Ramen fumegando 🍜</label><br>
+<label><input type="checkbox" value="Sushi fresco" class="comida"> Sushi fresco 🍣</label><br>
+<label><input type="checkbox" value="Frango coreano crocante" class="comida"> Frango coreano crocante 🍗</label><br>
+
+## Escolha as atrações
+
+<label><input type="checkbox" value="Passear pelo festival" class="atracao"> Passear pelo festival</label><br>
+<label><input type="checkbox" value="Tirar fotos" class="atracao"> Tirar fotos 📸</label><br>
+<label><input type="checkbox" value="Experimentar algo novo" class="atracao"> Experimentar algo novo ✨</label><br>
+
+## Vai de cosplay?
+
+<label><input type="radio" name="cosplay" value="Sim"> Sim</label><br>
+<label><input type="radio" name="cosplay" value="Não"> Não</label><br>
+
+<br>
+
+<button onclick="montarConvite()">Montar nosso roteiro </button>
+
+<div id="resultado"></div>
+
+<script>
+let horarioEscolhido = "";
+
+function escolherHorario(horario) {
+  horarioEscolhido = horario;
+  document.getElementById("horario").innerHTML =
+    "Perfeito! Então te busco às <strong>" + horario + "</strong>.";
+}
+
+function montarConvite() {
+  const comidas = Array.from(document.querySelectorAll(".comida:checked"))
+    .map(item => item.value);
+
+  const atracoes = Array.from(document.querySelectorAll(".atracao:checked"))
+    .map(item => item.value);
+
+  const cosplay = document.querySelector('input[name="cosplay"]:checked');
+
+  const horarioTexto = horarioEscolhido || "horário ainda não escolhido";
+  const comidasTexto = comidas.length ? comidas.join(", ") : "nenhuma comida escolhida";
+  const atracoesTexto = atracoes.length ? atracoes.join(", ") : "nenhuma atração escolhida";
+  const cosplayTexto = cosplay ? cosplay.value : "não informado";
+
+  let texto = "<h2>Nosso roteiro ficou assim:</h2>";
+
+  texto += "<p><strong>Dia:</strong> Quinta-feira, 04 de junho</p>";
+  texto += "<p><strong>Horário:</strong> " + horarioTexto + "</p>";
+  texto += "<p><strong>Comidas escolhidas:</strong> " + comidasTexto + "</p>";
+  texto += "<p><strong>Atrações:</strong> " + atracoesTexto + "</p>";
+  texto += "<p><strong>Vai de cosplay?</strong> " + cosplayTexto + "</p>";
+
+  const mensagemWhatsapp =
+`
+Horário: ${horarioTexto}
+
+Comidas:
+${comidasTexto}
+
+Atrações:
+${atracoesTexto}
+
+Vai de cosplay?
+${cosplayTexto}
+
+Até amanhã! ❤️`;
+
+  const linkWhatsapp =
+    "https://wa.me/5516997008829?text=" +
+    encodeURIComponent(mensagemWhatsapp);
+
+  texto += `<a class="whatsapp" href="${linkWhatsapp}" target="_blank">Aceito o convite</a>`;
+
+  document.getElementById("resultado").innerHTML = texto;
+}
+</script>
